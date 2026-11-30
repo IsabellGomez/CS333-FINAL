@@ -1,0 +1,95 @@
+
+body {
+  background-color: #f8f1ed;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  color: #51463f;
+}
+
+.App {
+  text-align: center;
+}
+
+header {
+  background-color: #ead9d5;
+  padding: 25px;
+  color: #614d4b;
+}
+
+header h1 {
+  margin-bottom: 5px;
+}
+
+header p {
+  margin-top: 5px;
+}
+
+main {
+  padding: 25px;
+}
+
+.welcome {
+  margin-bottom: 35px;
+}
+
+.shelves {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.shelf-section {
+  margin-bottom: 35px;
+  text-align: left;
+}
+
+.shelf-section h2 {
+  margin-bottom: 5px;
+  color: #765c61;
+}
+
+.shelf-section p {
+  color: #907c79;
+}
+
+.bookshelf {
+  background-color: #e8d3c7;
+  border: 10px solid #d4b7a7;
+  border-bottom: 16px solid #c49f8d;
+  border-radius: 5px;
+  min-height: 150px;
+  padding: 15px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: 0 5px 8px rgba(80, 50, 40, 0.15);
+}
+
+.book {
+  background-color: #d99eaa;
+  color: white;
+  width: 65px;
+  height: 125px;
+  border-radius: 4px 4px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  box-sizing: border-box;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+  writing-mode: vertical-rl;
+  text-align: center;
+  font-size: 12px;
+}
+
+.book:nth-child(2) {
+  background-color: #b9a5bb;
+}
+
+.book:nth-child(3) {
+  background-color: #c9a98e;
+}
+
+.book:nth-child(4) {
+  background-color: #a8b5a0;
+}
