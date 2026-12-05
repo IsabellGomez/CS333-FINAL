@@ -1,95 +1,2238 @@
-
-body {
-  background-color: #f8f1ed;
-  font-family: Arial, sans-serif;
-  margin: 0;
-  color: #51463f;
-}
+/* ========================================
+   1. COLORS FOR LIGHT & DARK MODE
+======================================== */
 
 .App {
+  /* Daytime: parchment, dusty rose, honey oak */
+  --bg: #F8F1EA;
+  --bg-glow: rgba(234, 200, 196, 0.45);
+  --surface: #FFFBF6;
+  --surface-2: #F3E6DE;
+  --text: #6B4F45;
+  --heading: #5A3E36;
+  --muted: #9A8178;
+  --accent: #C98A93;
+  --accent-dark: #A86A74;
+  --border: #E4D2C8;
+  --shadow: rgba(90, 55, 40, 0.18);
+
+  --wood: #A06A45;
+  --wood-light: #B98057;
+  --wood-dark: #74462B;
+  --wood-back: #6A4029;
+  --brass: #C9A66B;
+  --brass-light: #EBD3A0;
+  --spine-text: #FFF8F0;
+
+  --wire: #8D776B;
+  --bulb-off: rgba(255, 255, 255, 0.75);
+  --bulb-off-edge: rgba(141, 119, 107, 0.45);
+}
+
+.App.dark {
+  /* Evening: plum, candlelight, walnut */
+  --bg: #1E1519;
+  --bg-glow: rgba(255, 190, 120, 0.10);
+  --surface: #2A1F24;
+  --surface-2: #35272D;
+  --text: #E8D6CE;
+  --heading: #F5E4DA;
+  --muted: #B49C95;
+  --accent: #E0A3AE;
+  --accent-dark: #C98A93;
+  --border: #4A3840;
+  --shadow: rgba(0, 0, 0, 0.5);
+
+  --wood: #5E3A27;
+  --wood-light: #6F4630;
+  --wood-dark: #3B2318;
+  --wood-back: #2A1810;
+  --brass: #D8B878;
+  --brass-light: #F2DDAA;
+
+  --wire: #4E4045;
+}
+
+
+/* ========================================
+   2. GENERAL PAGE STYLING
+======================================== */
+
+.App {
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, var(--bg-glow), transparent 55%),
+    radial-gradient(circle at 15% 80%, rgba(201, 138, 147, 0.08), transparent 40%);
+  color: var(--text);
+  font-family: 'Lora', Georgia, serif;
   text-align: center;
+  transition: background-color 0.6s ease, color 0.6s ease;
+  overflow-x: hidden;
 }
 
-header {
-  background-color: #ead9d5;
-  padding: 25px;
-  color: #614d4b;
-}
-
-header h1 {
-  margin-bottom: 5px;
-}
-
-header p {
-  margin-top: 5px;
+/* Keep the page content in front of the rain and fireflies */
+header,
+main {
+  position: relative;
+  z-index: 1;
 }
 
 main {
-  padding: 25px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 10px 25px 60px;
 }
 
-.welcome {
-  margin-bottom: 35px;
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--heading);
+  font-weight: 600;
 }
 
-.shelves {
-  max-width: 1000px;
-  margin: auto;
+button {
+  font-family: inherit;
 }
 
-.shelf-section {
-  margin-bottom: 35px;
+.link-button {
+  background: none;
+  border: none;
+  color: var(--accent-dark);
+  font-style: italic;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+}
+
+.hint {
+  font-style: italic;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 10px 0 30px;
+}
+
+
+/* ========================================
+   3. FAIRY LIGHTS
+======================================== */
+
+.fairy-lights {
+  display: flex;
+  height: 46px;
+  padding: 0 0 0 0;
+  position: relative;
+  z-index: 3;
+}
+
+/* Each swag is one droop of wire between two hooks */
+.swag {
+  flex: 1;
+  height: 26px;
+  position: relative;
+  border-bottom: 2px solid var(--wire);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.bulb {
+  position: absolute;
+  width: 9px;
+  height: 14px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb-off);
+  border: 1px solid var(--bulb-off-edge);
+  transform: translateX(-50%);
+  transform-origin: top center;
+  animation: sway 5s ease-in-out infinite;
+  animation-delay: var(--delay);
+  transition: background 0.6s ease, box-shadow 0.6s ease;
+}
+
+/* The tiny socket on top of each bulb */
+.bulb::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 5px;
+  height: 4px;
+  background: var(--wire);
+  border-radius: 1px;
+  transform: translateX(-50%);
+}
+
+.bulb.left   { left: 20%; top: 24px; }
+.bulb.middle { left: 50%; top: 30px; }
+.bulb.right  { left: 80%; top: 24px; }
+
+/* Evening mode: the lights turn on */
+.dark .bulb {
+  background: var(--bulb-color);
+  border-color: transparent;
+  box-shadow:
+    0 0 6px 2px var(--bulb-color),
+    0 0 18px 6px color-mix(in srgb, var(--bulb-color) 45%, transparent);
+  animation: sway 5s ease-in-out infinite, twinkle 3s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+
+@keyframes sway {
+  0%, 100% { transform: translateX(-50%) rotate(-4deg); }
+  50%      { transform: translateX(-50%) rotate(4deg); }
+}
+
+
+/* ========================================
+   4. HEADER - MY LITTLE LIBRARY
+======================================== */
+
+header {
+  position: relative;
+  padding: 10px 25px 20px;
+}
+
+header h1 {
+  font-family: 'Parisienne', 'Cormorant Garamond', cursive;
+  font-weight: normal;
+  font-size: clamp(48px, 8vw, 78px);
+  margin: 10px 0 0;
+  color: var(--heading);
+  text-shadow: 0 2px 0 rgba(201, 138, 147, 0.25);
+}
+
+.dark header h1 {
+  text-shadow: 0 0 22px rgba(255, 200, 150, 0.35);
+}
+
+.tagline {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.quote {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--text);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.quote span {
+  color: var(--muted);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* Light / dark switch */
+.header-controls {
+  position: absolute;
+  top: 4px;
+  right: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  z-index: 2;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  font-style: italic;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.toggle-track {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  position: relative;
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  font-size: 12px;
+  line-height: 20px;
+  transition: left 0.3s ease;
+}
+
+.dark .toggle-knob {
+  left: 22px;
+  background: #F2C46D;
+  color: #3B2318;
+  box-shadow: 0 0 10px rgba(242, 196, 109, 0.7);
+}
+
+
+/* ========================================
+   5. GOAL, STATS & ADD BUTTON
+======================================== */
+
+.top-bar {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 18px;
+  align-items: stretch;
+  margin-top: 20px;
+}
+
+.goal-card,
+.stats {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 22px;
+  box-shadow: 0 2px 10px var(--shadow);
   text-align: left;
 }
 
-.shelf-section h2 {
-  margin-bottom: 5px;
-  color: #765c61;
+.goal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
 }
 
-.shelf-section p {
-  color: #907c79;
+.goal-heading h2 {
+  margin: 0;
+  font-size: 24px;
 }
 
-.bookshelf {
-  background-color: #e8d3c7;
-  border: 10px solid #d4b7a7;
-  border-bottom: 16px solid #c49f8d;
-  border-radius: 5px;
-  min-height: 150px;
-  padding: 15px;
+.goal-count {
+  margin: 6px 0 10px;
+}
+
+.goal-count strong {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 30px;
+  color: var(--accent-dark);
+}
+
+.goal-edit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 12px;
+  font-size: 14px;
+}
+
+.goal-edit input {
+  width: 70px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+}
+
+.goal-edit > button:not(.link-button) {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+
+/* The progress bar looks like a satin ribbon */
+.goal-bar {
+  height: 20px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px var(--shadow);
+}
+
+.goal-fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 50%),
+    linear-gradient(90deg, var(--accent), var(--accent-dark));
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 8px;
+  box-sizing: border-box;
+  transition: width 0.8s ease;
+}
+
+.goal-fill span {
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.goal-message {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 6px;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.stat strong {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  color: var(--accent-dark);
+  min-width: 42px;
+}
+
+.stat small {
+  font-size: 16px;
+}
+
+.stat span {
+  font-size: 14px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.add-button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 0 26px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.add-button span {
+  display: block;
+  font-size: 36px;
+  line-height: 1;
+}
+
+.add-button:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+
+/* ========================================
+   6. THE WOODEN BOOKCASES
+======================================== */
+
+.shelves {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.bookcase {
+  border-radius: 8px 8px 4px 4px;
+  padding: 0 16px;
+  background-color: var(--wood);
+  /* wood grain: fine streaks + darker knots of grain + soft edge shading */
+  background-image:
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(88deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 17px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 6%, transparent 94%, rgba(0, 0, 0, 0.18));
+  box-shadow:
+    0 14px 30px var(--shadow),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+/* Glows while you drag a book over it */
+.bookcase.drop-target {
+  box-shadow:
+    0 0 0 4px var(--accent),
+    0 0 30px 6px var(--accent),
+    0 14px 30px var(--shadow);
+  transform: scale(1.005);
+}
+
+/* Top molding with the brass name plate */
+.bookcase-crown {
+  position: relative;
+  margin: 0 -16px;
+  padding: 14px 16px 12px;
+  border-radius: 8px 8px 0 0;
+  background-color: var(--wood-light);
+  background-image:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(178deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 11px);
+  border-bottom: 5px solid var(--wood-dark);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.plaque {
+  margin: 0;
+  padding: 4px 22px;
+  border-radius: 4px;
+  font-size: 20px;
+  color: #4A3020;
+  background: linear-gradient(180deg, var(--brass-light), var(--brass) 55%, #A9844A);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border: 1px solid #8C6A36;
+  letter-spacing: 0.5px;
+}
+
+.plaque span {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: normal;
+  margin-left: 10px;
+  opacity: 0.8;
+}
+
+.pick-button {
+  position: absolute;
+  right: 16px;
+  background: var(--surface);
+  color: var(--accent-dark);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-style: italic;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.pick-button:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* The dark back panel made of vertical boards */
+.bookcase-inner {
+  background-color: var(--wood-back);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0 2px, transparent 2px 130px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 3px, transparent 3px 11px),
+    repeating-linear-gradient(91deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 23px);
+  box-shadow: inset 6px 0 12px rgba(0, 0, 0, 0.4), inset -6px 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.shelf-books {
+  position: relative;
   display: flex;
   align-items: flex-end;
-  gap: 12px;
-  flex-wrap: wrap;
-  box-shadow: 0 5px 8px rgba(80, 50, 40, 0.15);
+  gap: 3px;
+  height: 205px;
+  padding: 0 20px;
+  /* shadow cast by the shelf above */
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent 45px);
 }
 
+/* The plank each row of books sits on */
+.shelf-plank {
+  position: relative;
+  z-index: 1;
+  height: 16px;
+  margin: 0 -8px;
+  background-color: var(--wood-light);
+  background-image:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(179deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 7px);
+  border-bottom: 5px solid var(--wood-dark);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.18),
+    0 6px 8px rgba(0, 0, 0, 0.45);
+}
+
+.bookcase-base {
+  height: 22px;
+  margin: 0 -16px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(180deg, var(--wood-dark), var(--wood) 30%, var(--wood-dark));
+}
+
+.shelf-empty {
+  flex: 1;
+  margin: auto 0 60px;
+  padding-left: 40px;
+  font-style: italic;
+  color: rgba(255, 240, 225, 0.55);
+  letter-spacing: 0.5px;
+}
+
+.shelf-decor {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 40px;
+  line-height: 1;
+  padding-bottom: 2px;
+  filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, 0.4));
+  user-select: none;
+}
+
+.dark .shelf-decor.candle {
+  animation: flicker 2.5s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { filter: drop-shadow(0 -6px 10px rgba(255, 180, 80, 0.9)); }
+  40%      { filter: drop-shadow(0 -8px 16px rgba(255, 200, 110, 1)); }
+  70%      { filter: drop-shadow(0 -5px 8px rgba(255, 170, 70, 0.75)); }
+}
+
+
+/* ========================================
+   7. BOOK SPINES
+======================================== */
+
 .book {
-  background-color: #d99eaa;
-  color: white;
-  width: 65px;
-  height: 125px;
-  border-radius: 4px 4px 0 0;
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  height: var(--height);
+  border-radius: 3px 3px 1px 1px;
+  background-color: var(--spine);
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.18) 25%, transparent 50%, rgba(0, 0, 0, 0.3));
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+  transition: width 0.35s ease, height 0.35s ease, transform 0.3s ease, box-shadow 0.3s;
+  outline: none;
+}
+
+.book:active {
+  cursor: grabbing;
+}
+
+.spine {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0 10px;
+  color: var(--spine-text);
+  transition: opacity 0.2s;
+}
+
+/* Gold bands near the top and bottom of the spine */
+.spine::before,
+.spine::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--brass);
+  box-shadow: 0 4px 0 var(--brass);
+  opacity: 0.85;
+}
+
+.spine::before { top: 10px; }
+.spine::after  { bottom: 30px; }
+
+.spine-title {
+  writing-mode: vertical-rl;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: calc(var(--height) - 75px - var(--moods, 0) * 17px);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+.spine-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spine-moods {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.spine-author {
+  font-size: 10px;
+  letter-spacing: 1px;
+  opacity: 0.85;
+}
+
+/* The "cover" hidden behind the spine */
+.cover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  overflow: hidden;
+  border-radius: 2px 8px 8px 2px;
+  background-color: var(--spine);
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.12) 4%, transparent 9%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.18), transparent 60%);
+  color: var(--spine-text);
+  transition: opacity 0.25s ease 0.1s;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 5px;
-  box-sizing: border-box;
-  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
-  writing-mode: vertical-rl;
+}
+
+.cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cover-text {
+  position: absolute;
+  inset: 7px 7px 7px 10px;
+  border: 1px solid rgba(255, 240, 220, 0.6);
+  outline: 1px solid rgba(255, 240, 220, 0.3);
+  outline-offset: -4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
   text-align: center;
+}
+
+.cover-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.cover-divider {
+  font-size: 14px;
+  margin: 6px 0;
+  opacity: 0.8;
+}
+
+.cover-author {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.cover .mini-stars {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  font-size: 11px;
+  color: var(--brass-light);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.cover .mini-stars .empty {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Hover (or keyboard focus): the book turns to show its cover */
+.book:hover,
+.book:focus-visible {
+  width: 120px;
+  height: 172px;
+  transform: translateY(-6px);
+  z-index: 2;
+  box-shadow: 4px 8px 16px rgba(0, 0, 0, 0.45);
+}
+
+.book:hover .spine,
+.book:focus-visible .spine {
+  opacity: 0;
+}
+
+.book:hover .cover,
+.book:focus-visible .cover {
+  opacity: 1;
+}
+
+.book.dragging {
+  opacity: 0.35;
+}
+
+/* "Pick my next read" makes the chosen book glow */
+.book.chosen {
+  animation: chosen-glow 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes chosen-glow {
+  from { box-shadow: 0 0 6px 2px rgba(255, 215, 140, 0.6); transform: translateY(0); }
+  to   { box-shadow: 0 0 22px 8px rgba(255, 215, 140, 0.95); transform: translateY(-10px); }
+}
+
+
+/* ========================================
+   8. ALL BOOKS GALLERY
+======================================== */
+
+.gallery {
+  margin-top: 60px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 20px;
+  box-shadow: 0 2px 10px var(--shadow);
+}
+
+.gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.gallery-header h2 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.gallery-header input {
+  flex: 0 1 300px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+
+.chip {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.carousel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-arrow {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--heading);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carousel-arrow:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.carousel-track {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 14px 6px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.gallery-card {
+  flex: 0 0 140px;
+  scroll-snap-align: start;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text);
+  text-align: center;
+}
+
+.gallery-cover {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  width: 130px;
+  height: 190px;
+  margin: 0 auto 10px;
+  box-shadow: 3px 6px 12px var(--shadow);
+  transition: transform 0.25s;
+}
+
+.gallery-card:hover .gallery-cover {
+  transform: translateY(-6px) rotate(-1.5deg);
+}
+
+.gallery-card h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.15;
+}
+
+.gallery-card p {
+  margin: 2px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mini-stars {
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.mini-stars .empty {
+  color: var(--border);
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.gallery-empty {
+  font-style: italic;
+  color: var(--muted);
+  margin: 40px auto;
+}
+
+
+/* ========================================
+   9. POP-UP WINDOWS (book details + add book)
+======================================== */
+
+.modal-background {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 28, 30, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+.book-details {
+  background-color: var(--surface);
+  color: var(--text);
+  width: 100%;
+  max-width: 520px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 30px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  position: relative;
+  box-sizing: border-box;
+  text-align: left;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  animation: pop-in 0.25s ease;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.book-details h2 {
+  margin: 0 0 16px;
+  font-size: 30px;
+}
+
+.book-details h3 {
+  margin: 10px 0 6px;
+  font-size: 22px;
+}
+
+.details-top {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.details-cover {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  flex: 0 0 110px;
+  height: 160px;
+  box-shadow: 3px 6px 12px var(--shadow);
+}
+
+.details-fields {
+  flex: 1;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.book-details label {
+  display: block;
+  color: var(--heading);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.book-details input,
+.book-details select,
+.book-details textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin: 6px 0 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.book-details input:focus,
+.book-details select:focus,
+.book-details textarea:focus,
+.gallery-header input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.book-details textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.book-details textarea.short {
+  min-height: 60px;
+}
+
+.book-details input::placeholder,
+.book-details textarea::placeholder {
+  color: var(--muted);
+}
+
+.book-details hr {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 10px 0;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 15px;
+}
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--border);
+  cursor: pointer;
+}
+
+.swatch.selected {
+  box-shadow: 0 0 0 2px var(--heading);
+}
+
+.upload-cover {
+  display: inline-block;
+  background-color: var(--surface-2);
+  color: var(--text);
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 0 0 15px;
+  font-size: 14px;
+}
+
+.book-details .upload-cover input {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.primary-button {
+  width: 100%;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.primary-button:hover {
+  background-color: var(--accent-dark);
+}
+
+.delete-button {
+  margin-top: 10px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.delete-button:hover {
+  border-color: #B5525F;
+  color: #B5525F;
+}
+
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: var(--heading);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+
+/* ========================================
+   10. BOOK RATINGS
+======================================== */
+
+.rating {
+  display: flex;
+  gap: 5px;
+}
+
+.star {
+  background: none;
+  border: none;
+  color: var(--border);
+  font-size: 30px;
+  cursor: pointer;
+  transition: transform 0.15s, color 0.15s;
+}
+
+.star:hover {
+  transform: scale(1.2);
+}
+
+.star.selected {
+  color: var(--accent);
+}
+
+
+/* ========================================
+   11. MAGIC: TOAST MESSAGE & SPARKLES
+======================================== */
+
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface);
+  color: var(--heading);
+  border: 1px solid var(--accent);
+  padding: 12px 22px;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px var(--shadow);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  z-index: 20;
+  max-width: 90vw;
+  animation: toast-in 0.35s ease;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.sparkles span {
+  position: absolute;
+  color: var(--accent);
+  opacity: 0;
+  animation: sparkle-float 2s ease-out forwards;
+  text-shadow: 0 0 8px rgba(255, 215, 140, 0.9);
+}
+
+.sparkles span:nth-child(3n) {
+  color: #E8C170;
+}
+
+@keyframes sparkle-float {
+  0%   { opacity: 0; transform: translateY(20px) scale(0.4) rotate(0deg); }
+  25%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-140px) scale(1.2) rotate(200deg); }
+}
+
+
+/* ========================================
+   12. HEADER WINDOW, RAIN & FIREFLIES
+======================================== */
+
+.window-scene {
+  position: absolute;
+  top: 0;
+  left: 30px;
+  width: 112px;
+}
+
+.window-glass {
+  position: relative;
+  height: 140px;
+  border: 7px solid var(--wood);
+  border-radius: 56px 56px 4px 4px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #BFDDF0, #F6D7DA);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.15), 0 4px 10px var(--shadow);
+  transition: background 0.8s ease;
+}
+
+/* The window frame bars (a cross) */
+.window-glass::before,
+.window-glass::after {
+  content: '';
+  position: absolute;
+  background: var(--wood);
+  z-index: 2;
+}
+
+.window-glass::before {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  transform: translateX(-50%);
+}
+
+.window-glass::after {
+  left: 0;
+  right: 0;
+  top: 55%;
+  height: 5px;
+}
+
+.window-scene.raining .window-glass {
+  background: linear-gradient(180deg, #8E97A6, #C9C3C8);
+}
+
+.window-scene.night .window-glass {
+  background: linear-gradient(180deg, #151B36, #3B2F55);
+}
+
+.window-sill {
+  height: 10px;
+  margin: 0 -10px;
+  border-radius: 2px;
+  background: var(--wood-light);
+  border-bottom: 3px solid var(--wood-dark);
+}
+
+.sun {
+  position: absolute;
+  top: 20px;
+  left: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #FFD98A;
+  box-shadow: 0 0 16px 6px rgba(255, 217, 138, 0.7);
+}
+
+/* A crescent moon made from an inset shadow */
+.moon {
+  position: absolute;
+  top: 18px;
+  left: 16px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-shadow: inset -8px 3px 0 0 #F7EFD2;
+  transform: rotate(-20deg);
+  filter: drop-shadow(0 0 6px rgba(247, 239, 210, 0.8));
+}
+
+.window-star {
+  position: absolute;
+  color: #FFF5D6;
+  font-size: 9px;
+  animation: twinkle 2.5s ease-in-out infinite;
+}
+
+.window-star.s1 { top: 14px; left: 66px; }
+.window-star.s2 { top: 44px; left: 76px; animation-delay: 0.8s; }
+.window-star.s3 { top: 88px; left: 22px; animation-delay: 1.4s; }
+.window-star.s4 { top: 100px; left: 70px; font-size: 16px; animation-delay: 0.4s; }
+
+.cloud {
+  position: absolute;
+  width: 30px;
+  height: 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 8px -6px 0 2px rgba(255, 255, 255, 0.9);
+  animation: drift-cloud 18s linear infinite;
+}
+
+.cloud.c1 { top: 60px; }
+.cloud.c2 { top: 100px; animation-duration: 26s; animation-delay: -12s; }
+
+.night .cloud {
+  background: rgba(120, 110, 150, 0.35);
+  box-shadow: 8px -6px 0 2px rgba(120, 110, 150, 0.35);
+}
+
+.raining .cloud {
+  background: rgba(110, 115, 130, 0.9);
+  box-shadow: 8px -6px 0 2px rgba(110, 115, 130, 0.9);
+}
+
+@keyframes drift-cloud {
+  from { left: -45px; }
+  to   { left: 110px; }
+}
+
+.window-rain span {
+  position: absolute;
+  top: -20px;
+  width: 1px;
+  height: 14px;
+  background: rgba(230, 240, 255, 0.85);
+  animation: window-drop 0.9s linear infinite;
+}
+
+@keyframes window-drop {
+  to { transform: translateY(170px); }
+}
+
+.rain-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  font-style: italic;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.rain-toggle.on {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+
+/* Rain over the whole page */
+/* Rain and fireflies sit behind the page content (z-index 0) */
+.rain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.rain span {
+  position: absolute;
+  top: -80px;
+  width: 1px;
+  height: 70px;
+  background: linear-gradient(180deg, transparent, rgba(120, 140, 175, 0.9));
+  animation: rain-fall linear infinite;
+}
+
+.dark .rain span {
+  background: linear-gradient(180deg, transparent, rgba(200, 210, 235, 0.7));
+}
+
+@keyframes rain-fall {
+  to { transform: translateY(calc(100vh + 120px)); }
+}
+
+/* Fireflies (evening mode only) */
+.fireflies {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.fireflies span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #FFEDA8;
+  box-shadow: 0 0 8px 3px rgba(255, 220, 120, 0.75);
+  animation-name: firefly-drift, firefly-glow;
+  animation-timing-function: ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: alternate, alternate;
+}
+
+@keyframes firefly-drift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(40px, -30px); }
+  50%  { transform: translate(-20px, -60px); }
+  75%  { transform: translate(30px, -20px); }
+  100% { transform: translate(-40px, 10px); }
+}
+
+@keyframes firefly-glow {
+  from { opacity: 0.15; }
+  to   { opacity: 1; }
+}
+
+
+/* ========================================
+   13. STREAK, WRAP-UP BUTTON, SAVE STATUS
+======================================== */
+
+.streak-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-size: 14px;
+}
+
+.streak strong {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  color: var(--accent-dark);
+}
+
+.read-today {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.read-today.done {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.wrap-up-button {
+  margin-top: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--accent-dark);
+  border-radius: 10px;
+  padding: 8px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wrap-up-button:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.loading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 24px;
+  font-style: italic;
+  margin: 80px 0;
+}
+
+.save-status {
+  margin: 24px 0 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+
+/* ========================================
+   14. SPINE EXTRAS: BOOKMARK, FAVORITES, DRAGGING
+======================================== */
+
+/* Ribbon bookmark: sticks out higher the further you've read */
+.bookmark {
+  position: absolute;
+  left: 58%;
+  top: calc(-6px - var(--progress) * 24px);
+  width: 8px;
+  height: calc(10px + var(--progress) * 24px);
+  background: linear-gradient(90deg, #A3303F, #C94B5C);
+  clip-path: polygon(0 0, 50% 5px, 100% 0, 100% 100%, 0 100%);
+  z-index: 1;
+  transition: left 0.35s ease;
+}
+
+.book:hover .bookmark,
+.book:focus-visible .bookmark {
+  left: 82%;
+}
+
+/* Five-star books: gold foil spine */
+.book.favorite .spine-title {
+  background: linear-gradient(100deg, #F2D58A, #FFF4C9 45%, #D9AE55 60%, #F2D58A);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  animation: foil-shimmer 4s linear infinite;
+}
+
+.book.favorite .spine::before,
+.book.favorite .spine::after {
+  background: #F2D58A;
+  box-shadow: 0 4px 0 #F2D58A, 0 0 6px rgba(242, 213, 138, 0.8);
+}
+
+@keyframes foil-shimmer {
+  to { background-position: -200% 0; }
+}
+
+/* Wax seal on five-star covers */
+.wax-seal {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 48% 52% 45% 55% / 52% 46% 54% 48%;
+  background: radial-gradient(circle at 35% 30%, #C4485A, #8E1F2F 70%);
+  color: rgba(255, 220, 210, 0.85);
   font-size: 12px;
+  line-height: 26px;
+  text-align: center;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4), inset 0 0 0 3px rgba(120, 20, 35, 0.6);
+  z-index: 1;
 }
 
-.book:nth-child(2) {
-  background-color: #b9a5bb;
+.gallery-cover .wax-seal,
+.details-cover .wax-seal,
+.wrap-up-cover .wax-seal {
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  font-size: 15px;
 }
 
-.book:nth-child(3) {
-  background-color: #c9a98e;
+/* Page progress shown on the hover cover */
+.cover-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 5px 8px 6px 12px;
+  background: rgba(40, 20, 20, 0.55);
+  font-size: 9px;
+  letter-spacing: 0.3px;
+  z-index: 1;
 }
 
-.book:nth-child(4) {
-  background-color: #a8b5a0;
+.cover-progress-bar {
+  height: 3px;
+  margin-top: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.cover-progress-bar div {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--brass-light);
+}
+
+/* Slide the book off the shelf before opening it */
+.book.pulling {
+  animation: pull-out 0.35s ease forwards;
+  z-index: 3;
+}
+
+@keyframes pull-out {
+  to {
+    transform: translateY(-16px) scale(1.12);
+    box-shadow: 8px 16px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* A gap + glowing line shows where a dragged book will land */
+.book.drop-before {
+  margin-left: 16px;
+}
+
+.book.drop-before::after {
+  content: '';
+  position: absolute;
+  left: -11px;
+  top: 8%;
+  bottom: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--brass-light);
+  box-shadow: 0 0 8px var(--brass-light);
+}
+
+
+/* ========================================
+   15. SHELF TRINKETS
+======================================== */
+
+.decor-spot {
+  position: relative;
+  margin-left: auto;
+}
+
+.shelf-decor:hover {
+  transform: translateY(-3px) rotate(-4deg);
+}
+
+.shelf-decor.cat {
+  transform-origin: bottom center;
+  animation: breathe 3.5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(1.05); }
+}
+
+.decor-picker {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: 290px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 6;
+  text-align: center;
+}
+
+.decor-picker p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.decor-options {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.decor-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 6px 2px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.decor-option span {
+  font-size: 22px;
+}
+
+.decor-option small {
+  font-size: 9px;
+  line-height: 1.1;
+}
+
+.decor-option.selected {
+  border-color: var(--accent);
+}
+
+.decor-option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   16. FORMS: MOODS, COVER SEARCH, PROGRESS
+======================================== */
+
+.mood-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 15px;
+}
+
+/* Custom moods */
+.mood-picker-wrapper {
+  margin-bottom: 15px;
+}
+
+.mood-picker-wrapper .mood-picker {
+  margin-bottom: 0;
+}
+
+.mood-chip-holder {
+  position: relative;
+  display: inline-flex;
+}
+
+.delete-mood {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 15px;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.mood-chip-holder:hover .delete-mood,
+.delete-mood:focus-visible {
+  opacity: 1;
+}
+
+.delete-mood:hover {
+  color: #B5525F;
+  border-color: #B5525F;
+}
+
+.chip.add-mood {
+  border-style: dashed;
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  background: none;
+}
+
+.custom-mood-form {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.custom-mood-inputs {
+  display: flex;
+  gap: 8px;
+}
+
+.book-details .custom-mood-inputs input {
+  margin: 0;
+}
+
+.book-details .custom-mood-inputs .emoji-input {
+  flex: 0 0 52px;
+  font-size: 20px;
+  text-align: center;
+  padding: 6px;
+}
+
+.emoji-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.emoji-suggestions button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--surface);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.emoji-suggestions button.selected {
+  border-color: var(--accent);
+}
+
+.custom-mood-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.save-mood {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chip.small {
+  font-size: 12px;
+  padding: 3px 10px;
+}
+
+.gallery-filters.moods {
+  margin-top: 0;
+}
+
+.cover-search {
+  margin: 0 0 15px;
+}
+
+.search-cover-button {
+  background: var(--surface-2);
+  border: 1px dashed var(--accent);
+  color: var(--accent-dark);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.search-cover-button:disabled {
+  font-style: italic;
+  cursor: wait;
+}
+
+.cover-search-message {
+  margin: 8px 0 4px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.cover-results {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 6px;
+}
+
+.cover-result {
+  flex: 0 0 64px;
+  height: 96px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--surface-2);
+}
+
+.cover-result:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.cover-result img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reading-progress {
+  margin: -6px 0 15px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.reading-progress .goal-bar {
+  height: 10px;
+  margin-bottom: 4px;
+}
+
+.field-hint {
+  margin: -6px 0 15px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.undo-button {
+  margin-left: 12px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+
+/* ========================================
+   17. READING CALENDAR
+======================================== */
+
+.calendar-card {
+  max-width: 400px;
+  text-align: center;
+}
+
+.calendar-streak {
+  margin: -8px 0 12px;
+}
+
+.calendar-streak strong {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  color: var(--accent-dark);
+}
+
+.calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.calendar-nav h3 {
+  margin: 0;
+}
+
+.calendar-nav button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--heading);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.calendar-nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin: 14px 0 10px;
+}
+
+.weekday {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.calendar-day:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.calendar-day.today {
+  border: 2px solid var(--accent-dark);
+}
+
+.calendar-day.read {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.calendar-day:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+
+/* ========================================
+   18. YEAR IN BOOKS SCRAPBOOK
+======================================== */
+
+.wrap-up {
+  max-width: 640px;
+  text-align: center;
+  background-image: radial-gradient(rgba(201, 138, 147, 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.book-details .wrap-up-title {
+  font-family: 'Parisienne', cursive;
+  font-weight: normal;
+  font-size: 46px;
+  margin-bottom: 20px;
+}
+
+.wrap-up-empty {
+  font-style: italic;
+  margin: 20px 0 30px;
+}
+
+.scrapbook {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 22px 18px;
+  margin-bottom: 22px;
+}
+
+/* Little photo cards with washi tape */
+.polaroid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px 12px 16px;
+  background: #FFFDF9;
+  color: #5A3E36;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  transform: rotate(-2deg);
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.polaroid::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 54px;
+  height: 18px;
+  background: rgba(214, 166, 169, 0.65);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.polaroid:nth-child(3n)::before {
+  background: rgba(168, 181, 160, 0.7);
+}
+
+.polaroid strong {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 40px;
+  line-height: 1;
+  color: #A86A74;
+}
+
+.polaroid strong.word {
+  font-size: 26px;
+  line-height: 1.5;
+}
+
+.polaroid span {
+  font-size: 14px;
+}
+
+.polaroid small {
+  font-size: 12px;
+  font-style: italic;
+  color: #9A8178;
+}
+
+.wrap-up-covers {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 10px 0 20px;
+}
+
+.wrap-up-cover {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  width: 90px;
+  height: 132px;
+  box-shadow: 3px 5px 10px var(--shadow);
+}
+
+.wrap-up-cover .cover-title {
+  font-size: 13px;
+}
+
+.wrap-up-notes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  display: inline-block;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+
+/* ========================================
+   19. SMALLER SCREENS
+======================================== */
+
+@media (max-width: 800px) {
+  .top-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .add-button {
+    padding: 14px;
+  }
+
+  .add-button span {
+    display: inline;
+    font-size: 24px;
+  }
+
+  .header-controls {
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 6px;
+  }
+
+  .bookcase-crown {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pick-button {
+    position: static;
+  }
+
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .window-scene {
+    display: none;
+  }
+}
+
+/* Respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

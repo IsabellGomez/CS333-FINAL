@@ -1,0 +1,4 @@
+# Secrets (MongoDB password) - never commit
+.env
+
+node_modules/
